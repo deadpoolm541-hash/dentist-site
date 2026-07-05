@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/tabler-icons.min.css');
+@import url('https://unpkg.com/lenis@1/dist/lenis.css');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #2563EB;
+  --color-soft-gray: #F8F9FA;
+  --color-text-main: #111827;
+  --color-text-muted: #6B7280;
+  --color-border: #E5E7EB;
+
+  --font-geist: "Geist", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 40px;
+  
+  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+
+  --font-heading: var(--font-geist);
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+
+  * {
+    @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-geist);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .frosted-glass {
+    @apply bg-transparent backdrop-blur-sm border border-white/10;
+  }
+
+  .hairline-input {
+    @apply border-none border-b border-border bg-transparent py-4 text-lg font-medium transition-all duration-300;
+  }
+
+  .hairline-input:focus {
+    @apply outline-none border-primary;
+  }
+  
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+}
+
+@utility masonry {
+  columns: 1;
+  @media (min-width: 768px) { columns: 2; }
+  @media (min-width: 1024px) { columns: 3; }
+}
+
+@utility container-padding {
+  @apply px-6 md:px-12 lg:px-24;
+}
+
+@utility transition-premium {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
