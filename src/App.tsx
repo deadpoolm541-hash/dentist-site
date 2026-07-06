@@ -49,7 +49,7 @@ function Navbar() {
             <div className="w-8 h-8 shrink-0 bg-primary rounded-lg flex items-center justify-center text-white">
               <Activity size={20} />
             </div>
-            <span className="font-geist font-bold text-sm sm:text-base md:text-xl tracking-tighter text-text-main truncate">Dr. Sajini's Dental Hospital</span>
+            <span className="font-geist font-bold text-sm sm:text-base md:text-xl tracking-tighter text-text-main truncate">Pearl Dental Solutions</span>
           </div>
 
           <nav className="hidden lg:flex items-center gap-10">
@@ -91,7 +91,7 @@ function Navbar() {
                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
                   <Activity size={20} />
                 </div>
-                <span className="font-geist font-bold text-xl tracking-tighter text-text-main">Dr. Sajini's</span>
+                <span className="font-geist font-bold text-xl tracking-tighter text-text-main">Pearl Dental</span>
               </div>
               <button 
                 onClick={() => setMenuOpen(false)}

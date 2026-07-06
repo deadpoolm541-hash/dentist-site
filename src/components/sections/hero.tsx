@@ -53,9 +53,9 @@ export function Hero() {
         ref={panelRef}
         className="absolute top-32 left-4 right-4 sm:left-12 sm:right-auto md:top-auto md:bottom-24 md:left-24 max-w-xl frosted-glass p-8 md:p-16 rounded-3xl shadow-2xl z-10"
       >
-        <TypographyH1 className="mb-8">Creating Healthy, Beautiful Smiles</TypographyH1>
-        <TypographyP className="text-gray-700 mb-10 max-w-md">
-          Experience world-class dental care in a sanctuary of modern elegance. Tailored precision for your unique smile.
+        <TypographyH1 className="mb-8 text-white">Healthy Smile, Confident You.</TypographyH1>
+        <TypographyP className="text-gray-700 mb-10 max-w-md font-bold tracking-widest text-sm leading-relaxed uppercase">
+          Compassionate Care. Advanced Dentistry. Beautiful Smiles.
         </TypographyP>
         <div className="flex flex-col sm:flex-row gap-5">
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>

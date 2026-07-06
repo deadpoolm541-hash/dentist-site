@@ -39,10 +39,10 @@ export function Footer() {
               <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl shadow-primary/20">
                 <Activity size={28} />
               </div>
-              <span className="font-geist tracking-tighter text-text-main">Dr. Sajini's Dental Hospital</span>
+              <span className="font-geist tracking-tighter text-text-main">Pearl Dental Solutions</span>
             </div>
-            <p className="text-xl text-text-muted leading-relaxed font-medium max-w-xs font-inter">
-              Luxury dentistry redefined for the modern age. Precision meets passion.
+            <p className="text-xl text-text-muted leading-relaxed font-medium max-w-xs font-inter flex items-center gap-2">
+              We care for your smile <span className="text-red-500">❤️</span>
             </p>
           </div>
           
@@ -69,15 +69,15 @@ export function Footer() {
           <div className="lg:pl-10">
             <h5 className="font-geist font-bold mb-10 text-text-main uppercase tracking-[0.2em] text-[10px]">Contact</h5>
             <ul className="space-y-5 text-lg text-text-muted font-medium font-inter">
-              <li className="leading-tight">X/530A ISHAAN'S ARCADE NEAR CHAKKANAAD TEMPLE CHULLICKAL COCHIN-5, <br /> opposite Apollo pharmacy, Kochi, Kerala 682005</li>
-              <li>080897 93344</li>
-              <li><a href="mailto:info@clinicalelegance.com" className="hover:text-primary transition-colors duration-300 underline underline-offset-4 decoration-gray-200 hover:decoration-primary">info@clinicalelegance.com</a></li>
+              <li className="leading-tight">18/147 H, Moolans Building,<br />Kongorpilly, Koonamavu,<br />Cochin, Pin : 683518</li>
+              <li>7736702941</li>
+              <li><a href="mailto:info@pearldental.com" className="hover:text-primary transition-colors duration-300 underline underline-offset-4 decoration-gray-200 hover:decoration-primary">info@pearldental.com</a></li>
             </ul>
           </div>
         </div>
 
         <div className="pt-16 border-t border-gray-100 flex flex-col md:row items-center justify-between gap-10 text-[13px] text-text-muted font-medium uppercase tracking-widest font-inter">
-          <div className="order-2 md:order-1">© 2024 Dr. Sajini's Dental Hospital. All rights reserved.</div>
+          <div className="order-2 md:order-1">© 2024 Pearl Dental Solutions. All rights reserved.</div>
           
           <div className="flex gap-10 order-1 md:order-2">
             <a href="#" className="hover:text-primary transition-colors duration-300">Privacy Policy</a>

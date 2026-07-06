@@ -48,17 +48,15 @@ export function Services() {
             >
               <div className="flex items-center justify-between">
                 <TypographyH3
-                  className={`text-4xl md:text-5xl font-medium transition-colors duration-500 ${
-                    activeService.id === service.id ? "text-text-main" : "text-gray-300"
-                  }`}
+                  className={`text-4xl md:text-5xl font-medium transition-colors duration-500 ${activeService.id === service.id ? "text-text-main" : "text-gray-300"
+                    }`}
                 >
                   {service.title}
                 </TypographyH3>
                 <ArrowRight
                   size={32}
-                  className={`transition-all duration-500 ${
-                    activeService.id === service.id ? "opacity-100 text-primary translate-x-0" : "opacity-0 -translate-x-4"
-                  }`}
+                  className={`transition-all duration-500 ${activeService.id === service.id ? "opacity-100 text-primary translate-x-0" : "opacity-0 -translate-x-4"
+                    }`}
                 />
               </div>
             </motion.div>
