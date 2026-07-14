@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { TypographyH1, TypographyH2, TypographyP } from "@/components/ui/typography";
-import { Calendar, Star, Users, ShieldCheck, Activity, Smile, Sparkles, Stethoscope } from "lucide-react";
+import { TypographyH1, TypographyP } from "@/components/ui/typography";
+import { Calendar, Star, Users, ShieldCheck } from "lucide-react";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";

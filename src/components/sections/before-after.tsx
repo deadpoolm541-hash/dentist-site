@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { TypographyH2, TypographyP } from "@/components/ui/typography";
+import { TypographyH2 } from "@/components/ui/typography";
 import { MoveHorizontal } from "lucide-react";
 import { motion } from "motion/react";
 
