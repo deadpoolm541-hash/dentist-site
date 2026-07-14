@@ -1,5 +1,5 @@
 import { TypographyH2, TypographyP } from "@/components/ui/typography";
-import { Phone, MapPin, ChevronDown } from "lucide-react";
+import { Phone, MapPin, ChevronDown, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "motion/react";
@@ -17,47 +17,74 @@ export function Appointment() {
           className="grid lg:grid-cols-12 rounded-[3.5rem] overflow-hidden shadow-premium border border-gray-100 bg-white"
         >
           {/* Left Context Panel */}
-          <div className="lg:col-span-5 bg-soft-gray p-10 md:p-20 flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-soft-gray p-8 md:p-16 flex flex-col justify-between relative overflow-hidden">
             {/* Background Decoration */}
             <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
             
-            <div className="space-y-12 relative z-10">
+            <div className="space-y-10 relative z-10">
               <div>
-                <TypographyH2 className="mb-6 text-5xl md:text-6xl tracking-tight">Begin Your Journey</TypographyH2>
-                <TypographyP className="text-xl md:text-2xl text-text-muted leading-relaxed max-w-sm">
+                <TypographyH2 className="mb-4 text-4xl md:text-5xl tracking-tight">Begin Your Journey</TypographyH2>
+                <TypographyP className="text-lg text-text-muted leading-relaxed max-w-sm">
                   Connect with our patient coordinator to schedule your private consultation.
                 </TypographyP>
               </div>
               
-              <div className="space-y-10">
-                <div className="flex items-center gap-8 group cursor-pointer">
-                  <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary group-hover:scale-110 group-hover:shadow-premium transition-premium">
-                    <Phone size={28} />
+              <div className="space-y-8">
+                <div className="flex items-center gap-6 group cursor-pointer">
+                  <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary group-hover:scale-110 group-hover:shadow-premium transition-premium shrink-0">
+                    <Phone size={24} />
                   </div>
                   <div>
-                    <div className="text-[10px] text-text-muted font-bold uppercase tracking-[0.2em] mb-2">Call Us Directly</div>
-                    <div className="text-2xl font-bold text-text-main tracking-tight">080897 93344</div>
+                    <div className="text-[10px] text-text-muted font-bold uppercase tracking-[0.2em] mb-1">Call Us Directly</div>
+                    <div className="text-xl font-bold text-text-main tracking-tight">(555) 123-4567</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-8 group cursor-pointer">
-                  <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary group-hover:scale-110 group-hover:shadow-premium transition-premium">
-                    <MapPin size={28} />
+                
+                <div className="flex items-center gap-6 group cursor-pointer">
+                  <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary group-hover:scale-110 group-hover:shadow-premium transition-premium shrink-0">
+                    <Clock size={24} />
                   </div>
                   <div>
-                    <div className="text-[10px] text-text-muted font-bold uppercase tracking-[0.2em] mb-2">Our Clinic</div>
-                    <div className="text-base font-bold text-text-main tracking-tight leading-snug">X/530A ISHAAN'S ARCADE NEAR CHAKKANAAD TEMPLE CHULLICKAL COCHIN-5,<br/>opposite Apollo pharmacy, Kochi, Kerala 682005</div>
+                    <div className="text-[10px] text-text-muted font-bold uppercase tracking-[0.2em] mb-1">Business Hours</div>
+                    <div className="text-sm font-bold text-text-main tracking-tight leading-snug">
+                      Mon - Sat: 9:00 AM - 7:00 PM<br/>
+                      Sunday: Closed
+                    </div>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-6 group cursor-pointer">
+                  <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary group-hover:scale-110 group-hover:shadow-premium transition-premium shrink-0">
+                    <MapPin size={24} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] text-text-muted font-bold uppercase tracking-[0.2em] mb-1">Our Clinic</div>
+                    <div className="text-sm font-bold text-text-main tracking-tight leading-snug">X/530A ISHAAN'S ARCADE NEAR CHAKKANAAD TEMPLE CHULLICKAL COCHIN-5,<br/>opposite Apollo pharmacy, Kochi, Kerala 682005</div>
+                  </div>
+                </div>
+
+                {/* Google Map Embedded */}
+                <div className="mt-6 rounded-2xl overflow-hidden shadow-sm border border-gray-200 h-48 relative group">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15715.11195655325!2d76.2415951!3d10.0352528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c5417937d11%3A0xc3c544e3f3b43fa8!2sKoonamavu%2C%20Kerala!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style={{ border: 0 }} 
+                    allowFullScreen={false} 
+                    loading="lazy" 
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="group-hover:scale-105 transition-transform duration-700"
+                  ></iframe>
+                </div>
+
               </div>
             </div>
-
-
           </div>
 
           {/* Right Form Panel */}
           <div className="lg:col-span-7 bg-white p-10 md:p-24">
             <form 
-              className="space-y-14" 
+              className="space-y-8" 
               onSubmit={(e) => {
                 e.preventDefault();
                 toast.success("Appointment Request Sent!", {
@@ -93,7 +120,7 @@ export function Appointment() {
                 </div>
                 <div className="space-y-3">
                   <label className="text-[11px] font-bold uppercase tracking-[0.3em] text-gray-400">Phone Number</label>
-                  <Input type="tel" required placeholder="080897 93344" className="hairline-input h-auto px-0 rounded-none focus-visible:ring-0 text-2xl border-gray-200" />
+                  <Input type="tel" required placeholder="(555) 123-4567" className="hairline-input h-auto px-0 rounded-none focus-visible:ring-0 text-2xl border-gray-200" />
                 </div>
               </div>
 
@@ -107,7 +134,7 @@ export function Appointment() {
               </div>
 
               <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-                <Button type="submit" size="lg" className="w-full bg-primary text-white py-10 rounded-[1.5rem] font-bold text-2xl shadow-2xl shadow-primary/25 h-auto hover:bg-blue-700 transition-colors">
+                <Button type="submit" size="lg" className="w-full bg-primary text-white py-6 rounded-xl font-bold text-lg shadow-xl shadow-primary/25 h-auto hover:bg-blue-700 transition-colors">
                   Request Appointment
                 </Button>
               </motion.div>

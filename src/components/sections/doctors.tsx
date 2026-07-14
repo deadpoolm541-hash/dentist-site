@@ -7,20 +7,20 @@ import { useRef } from "react";
 const DOCTORS = [
   {
     id: "doctor1",
-    name: "[Dr. Name Here]",
-    role: "[Specialty & Role Here]",
-    bio: "[Biography Here] Add a brief description of the doctor's experience, specialties, and approach to patient care.",
+    name: "Dr. Sarah Jenkins",
+    role: "Chief Prosthodontist & Founder",
+    bio: "With over 15 years of experience in restorative dentistry, Dr. Jenkins specializes in complex full-mouth rehabilitations and advanced cosmetic procedures. She is dedicated to combining technical precision with an aesthetic eye.",
     img: "https://images.unsplash.com/photo-1667133295308-9ef24f71952e?auto=format&w=800&q=80",
-    tags: ["[Tag 1]", "[Tag 2]", "[Tag 3]"],
+    tags: ["Veneers", "Dental Implants", "Smile Makeovers"],
     reverse: false,
   },
   {
     id: "doctor2",
-    name: "[Dr. Name Here]",
-    role: "[Specialty & Role Here]",
-    bio: "[Biography Here] Add a brief description of the doctor's experience, specialties, and approach to patient care.",
+    name: "Dr. Michael Chen",
+    role: "Lead Endodontist",
+    bio: "Dr. Chen is an expert in microscopic root canal therapy and endodontic retreatment. His gentle approach and mastery of the latest technology ensure that patients receive the highest standard of pain-free care.",
     img: "https://images.pexels.com/photos/5355860/pexels-photo-5355860.jpeg?auto=compress&cs=tinysrgb&w=800&q=80",
-    tags: ["[Tag 1]", "[Tag 2]"],
+    tags: ["Root Canals", "Micro-Endodontics", "Pain Management"],
     reverse: true,
   },
 ];

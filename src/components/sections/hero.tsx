@@ -1,107 +1,118 @@
 import { Button } from "@/components/ui/button";
-import { TypographyH1, TypographyP } from "@/components/ui/typography";
-import { Star, CheckCircle2 } from "lucide-react";
+import { TypographyH1, TypographyH2, TypographyP } from "@/components/ui/typography";
+import { Calendar, Star, Users, ShieldCheck, Activity, Smile, Sparkles, Stethoscope } from "lucide-react";
+import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useRef } from "react";
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"]
   });
-
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      },
+    },
+  };
 
-      tl.from(panelRef.current, {
-        y: 100,
-        autoAlpha: 0,
-        duration: 1.5,
-      }, 0.5)
-      .from(".trust-marker", {
-        x: 100,
-        autoAlpha: 0,
-        stagger: 0.2,
-        duration: 1.2,
-      }, 0.8);
-    }, containerRef);
-    
-    return () => ctx.revert();
-  }, []);
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  };
 
   return (
-    <section ref={containerRef} id="hero" className="relative h-screen min-h-[800px] w-full overflow-hidden">
+    <section ref={containerRef} id="hero" className="relative w-full pt-32 pb-20 overflow-hidden bg-gray-900">
+      {/* Background Image */}
       <motion.img
         style={{ y }}
-        src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&w=1440&q=80"
-        alt="Luxury Dental Clinic Interior"
-        className="absolute inset-0 w-full h-full object-cover scale-110"
+        src="https://images.unsplash.com/photo-1667133295308-9ef24f71952e?auto=format&w=1440&q=80"
+        alt="Dr. Founder"
+        className="absolute inset-0 w-full h-full object-cover scale-110 object-[20%_20%]"
         loading="eager"
       />
-      
-      <div className="absolute inset-0 bg-black/10" />
+      <div className="absolute inset-0 bg-black/50 md:bg-gradient-to-r from-black/80 via-black/50 to-transparent z-0" />
 
-      {/* Hero Panel */}
-      <div
-        ref={panelRef}
-        className="absolute top-32 left-4 right-4 sm:left-12 sm:right-auto md:top-auto md:bottom-24 md:left-24 max-w-xl frosted-glass p-8 md:p-16 rounded-3xl shadow-2xl z-10"
+      <motion.div 
+        className="container-padding max-w-7xl mx-auto flex flex-col items-start text-left relative z-10"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
       >
-        <TypographyH1 className="mb-8 text-white">Healthy Smile, Confident You.</TypographyH1>
-        <TypographyP className="text-gray-700 mb-10 max-w-md font-bold tracking-widest text-sm leading-relaxed uppercase">
-          Compassionate Care. Advanced Dentistry. Beautiful Smiles.
-        </TypographyP>
-        <div className="flex flex-col sm:flex-row gap-5">
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Button asChild size="lg" className="bg-primary text-white px-10 py-8 rounded-xl font-bold shadow-xl shadow-primary/30 h-auto text-lg transition-colors hover:bg-blue-700">
-              <a href="#contact">Book Appointment</a>
-            </Button>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Button asChild variant="outline" size="lg" className="bg-white/40 text-gray-900 px-10 py-8 rounded-xl font-bold border-white/50 h-auto text-lg backdrop-blur-sm transition-all hover:bg-white/60">
-              <a href="#services">Explore Services</a>
-            </Button>
-          </motion.div>
-        </div>
-      </div>
+        {/* Headline */}
+        <motion.div variants={itemVariants}>
+          <TypographyH1 className="mb-6 text-white max-w-2xl leading-tight drop-shadow-md">
+            Healthy <br /> Smiles,<br /> <span className="text-blue-400 block sm:inline">Confident</span> You.
+          </TypographyH1>
+        </motion.div>
 
-      {/* Trust Markers */}
-      <div className="absolute bottom-12 right-12 md:bottom-24 md:right-24 hidden lg:flex flex-col gap-6 z-10">
-        <motion.div 
-          whileHover={{ y: -5, transition: { type: "spring", stiffness: 400 } }}
-          className="trust-marker frosted-glass p-5 rounded-2xl flex items-center gap-4 shadow-lg border-white/50 w-64"
-        >
-          <div className="bg-yellow-400 p-3 rounded-xl text-white">
-            <Star size={24} fill="currentColor" />
+        {/* Subtitle */}
+        <motion.div variants={itemVariants}>
+          <TypographyP className="text-gray-200 mb-10 max-w-md text-lg drop-shadow">
+            Experience world-class dental care with advanced technology and a compassionate touch.
+          </TypographyP>
+        </motion.div>
+
+        {/* Buttons */}
+        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 mb-16 w-full sm:w-auto max-w-md sm:max-w-none">
+          <Button asChild size="lg" className="bg-primary text-white px-8 py-6 rounded-xl font-bold shadow-lg shadow-primary/20 h-auto text-lg transition-all hover:bg-blue-700 w-full sm:w-auto flex items-center justify-center gap-3">
+            <a href="#contact">
+              <Calendar size={20} />
+              Book Appointment
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="bg-white text-primary px-8 py-6 rounded-xl font-bold border border-primary/20 h-auto text-lg transition-all hover:bg-blue-50 w-full sm:w-auto flex items-center justify-center gap-3">
+            <a href="https://wa.me/yourwhatsappnumber" target="_blank" rel="noreferrer">
+              <IconBrandWhatsapp size={20} />
+              WhatsApp Us
+            </a>
+          </Button>
+        </motion.div>
+
+        {/* Stats Card */}
+        <motion.div variants={itemVariants} className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-row items-center justify-between gap-4 sm:gap-8 w-full max-w-4xl mb-8 sm:mb-12 divide-x divide-gray-100">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 flex-1 justify-center text-center sm:text-left">
+            <div className="text-primary"><Star size={28} className="sm:w-8 sm:h-8" /></div>
+            <div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900 flex flex-col sm:flex-row items-center sm:gap-2">
+                4.9 
+                <div className="flex gap-0.5 mt-1 sm:mt-0">
+                  <Star size={12} className="fill-yellow-400 text-yellow-400"/>
+                  <Star size={12} className="fill-yellow-400 text-yellow-400"/>
+                  <Star size={12} className="fill-yellow-400 text-yellow-400"/>
+                  <Star size={12} className="fill-yellow-400 text-yellow-400"/>
+                  <Star size={12} className="fill-yellow-400 text-yellow-400"/>
+                </div>
+              </div>
+              <div className="text-xs sm:text-sm text-gray-500 font-medium mt-1">Google Rating</div>
+            </div>
           </div>
-          <div>
-            <div className="text-xl font-bold">4.9/5</div>
-            <TypographySmall>Google Patient Rating</TypographySmall>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 flex-1 justify-center text-center sm:text-left">
+            <div className="text-primary"><Users size={28} className="sm:w-8 sm:h-8" /></div>
+            <div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">5,000+</div>
+              <div className="text-xs sm:text-sm text-gray-500 font-medium mt-1">Happy Patients</div>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 flex-1 justify-center text-center sm:text-left">
+            <div className="text-primary"><ShieldCheck size={28} className="sm:w-8 sm:h-8" /></div>
+            <div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">10+</div>
+              <div className="text-xs sm:text-sm text-gray-500 font-medium mt-1">Years of Trust</div>
+            </div>
           </div>
         </motion.div>
-        <motion.div 
-          whileHover={{ y: -5, transition: { type: "spring", stiffness: 400 } }}
-          className="trust-marker frosted-glass p-5 rounded-2xl flex items-center gap-4 shadow-lg border-white/50 w-64"
-        >
-          <div className="bg-primary p-3 rounded-xl text-white">
-            <CheckCircle2 size={24} />
-          </div>
-          <div>
-            <div className="text-xl font-bold">15+ Years</div>
-            <TypographySmall>Specialized Experience</TypographySmall>
-          </div>
-        </motion.div>
-      </div>
+
+      </motion.div>
     </section>
   );
-}
-
-function TypographySmall({ children }: { children: React.ReactNode }) {
-  return <div className="text-xs text-text-muted font-medium">{children}</div>;
 }

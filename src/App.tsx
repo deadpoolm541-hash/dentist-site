@@ -2,7 +2,6 @@ import { useLenis } from "@/hooks/use-lenis";
 import { Hero } from "@/components/sections/hero";
 import { QuickStats } from "@/components/sections/quick-stats";
 import { Services } from "@/components/sections/services";
-import { About } from "@/components/sections/about";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { Doctors } from "@/components/sections/doctors";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -49,7 +48,7 @@ function Navbar() {
             <div className="w-8 h-8 shrink-0 bg-primary rounded-lg flex items-center justify-center text-white">
               <Activity size={20} />
             </div>
-            <span className="font-geist font-bold text-sm sm:text-base md:text-xl tracking-tighter text-text-main truncate">Pearl Dental Solutions</span>
+            <span className="font-geist font-bold text-sm sm:text-base md:text-xl tracking-tighter text-text-main truncate">BrightSmile Dental</span>
           </div>
 
           <nav className="hidden lg:flex items-center gap-10">
@@ -91,7 +90,7 @@ function Navbar() {
                 <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
                   <Activity size={20} />
                 </div>
-                <span className="font-geist font-bold text-xl tracking-tighter text-text-main">Pearl Dental</span>
+                <span className="font-geist font-bold text-xl tracking-tighter text-text-main">BrightSmile Dental</span>
               </div>
               <button 
                 onClick={() => setMenuOpen(false)}
@@ -127,6 +126,11 @@ function Navbar() {
   );
 }
 
+import { Calendar } from "lucide-react";
+import { IconBrandWhatsapp } from "@tabler/icons-react";
+
+import { BeforeAfter } from "@/components/sections/before-after";
+
 export function App() {
   useLenis();
 
@@ -136,14 +140,36 @@ export function App() {
       <Hero />
       <QuickStats />
       <Services />
-      <About />
       <WhyChooseUs />
+      <BeforeAfter />
       <Doctors />
       <Testimonials />
       <Gallery />
       <Appointment />
       <FAQ />
       <Footer />
+      
+      {/* Floating WhatsApp Button */}
+      <a 
+        href="https://wa.me/yourwhatsappnumber" 
+        target="_blank" 
+        rel="noreferrer"
+        className="fixed bottom-24 md:bottom-8 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_8px_30px_rgba(37,211,102,0.3)] hover:scale-110 transition-transform active:scale-95 flex items-center justify-center"
+        aria-label="Chat on WhatsApp"
+      >
+        <IconBrandWhatsapp size={28} />
+      </a>
+
+      {/* Sticky Mobile CTA */}
+      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-md border-t border-gray-100 z-40 md:hidden flex items-center justify-center shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+        <Button asChild size="lg" className="w-full bg-primary text-white font-bold h-14 rounded-xl text-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+          <a href="#contact">
+            <Calendar size={20} />
+            Book Appointment
+          </a>
+        </Button>
+      </div>
+
       <Toaster position="bottom-right" theme="light" expand={false} richColors />
     </div>
   );
